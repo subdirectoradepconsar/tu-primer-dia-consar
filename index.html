@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tu primer día en el SAR · Juego interactivo</title>
+</head>
+<body style="margin: 0; background-color: #F7F8F6;">
+
+<!-- Subsección 1.5 · Juego interactivo: Tu primer día en el SAR (HTML-05) | Bloque HTML completo 100% inline | Tu Cuenta Afore en Modo Pro -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+<section id="mp-html05-15" style="background-color: #F7F8F6; color: #202624; font-family: 'Noto Sans', Arial, sans-serif; padding: 24px 16px; border-radius: 16px; max-width: 960px; margin: 0 auto; box-sizing: border-box; line-height: 1.5;">
+
+  <div style="background-color: #FFFFFF; border: 1px solid #DCE2DF; border-radius: 16px; padding: 24px; box-sizing: border-box;">
+
+    <!-- Encabezado -->
+    <span style="display: inline-block; background-color: #E6FAF3; color: #14533C; font-size: 12px; line-height: 18px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;">
+      1.5 · Juego interactivo · Sin calificación
+    </span>
+    <h2 style="font-size: 32px; line-height: 40px; font-weight: 700; color: #202624; margin: 0 0 8px 0;">
+      Tu primer día en el SAR
+    </h2>
+    <p style="font-size: 16px; line-height: 24px; color: #4E5854; margin: 0 0 20px 0;">
+      Toma cinco decisiones reales desde tu primer ingreso y comprueba qué tan listo estás para el Reto del Nivel 1.
+    </p>
+
+    <!-- Barra de progreso del juego -->
+    <div style="background-color: #F7F8F6; border: 1px solid #DCE2DF; border-radius: 12px; padding: 14px 16px; margin-bottom: 24px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 14px; font-weight: 700;">
+        <span style="color: #202624;">Decisiones resueltas</span>
+        <span id="mp-15-score" style="color: #8A2846;">0 de 5 decisiones · 0 aciertos</span>
+      </div>
+      <div style="width: 100%; height: 10px; background-color: #E2E7E4; border-radius: 999px; overflow: hidden;">
+        <div id="mp-15-bar" style="width: 0%; height: 100%; background-color: #8A2846; transition: width 0.25s ease;"></div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ESCENA 1: El primer recibo de nómina                      -->
+    <!-- ========================================================= -->
+    <div class="mp-15-card" data-answered="0" data-ok="0" style="background-color: #F7F8F6; border: 1px solid #DCE2DF; border-radius: 16px; padding: 20px; margin-bottom: 18px;">
+      <span style="display: inline-block; background-color: #8A2846; color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;">
+        Decisión 1 de 5 · Tu recibo de nómina
+      </span>
+      <p style="font-size: 17px; line-height: 25px; font-weight: 700; color: #202624; margin: 0 0 14px 0;">
+        Recibes tu primer recibo de nómina formal y notas un descuento de ley para tu retiro. ¿Qué significa?
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div role="button" tabindex="0"
+          onclick="var c=this.closest('.mp-15-card'); c.setAttribute('data-answered','1'); c.setAttribute('data-ok','0'); var fb=c.querySelector('.mp-15-fb'); fb.style.display='flex'; fb.style.backgroundColor='#FEF6E0'; fb.innerHTML='<span style=&quot;width:24px;height:24px;border-radius:50%;background:#D99B26;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;&quot;>!</span><div><strong style=&quot;color:#6B4A00;&quot;>Vale la pena revisarlo:</strong> No es un cobro perdido ni comisión; es tu aportación obligatoria que se suma a lo que ponen tu patrón y el gobierno en tu cuenta Afore.</div>'; var ans=document.querySelectorAll('#mp-html05-15 [data-answered=&quot;1&quot;]').length; var oks=document.querySelectorAll('#mp-html05-15 [data-ok=&quot;1&quot;]').length; document.getElementById('mp-15-score').textContent=ans+' de 5 decisiones · '+oks+' aciertos'; document.getElementById('mp-15-bar').style.width=(ans*20)+'%'; if(ans===5){document.getElementById('mp-15-end').style.display='block'; document.getElementById('mp-15-final-txt').textContent='Completaste las 5 decisiones con '+oks+' de 5 aciertos.';}"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); this.click();}"
+          onmouseover="this.style.borderColor='#8A2846';" onmouseout="this.style.borderColor='#DCE2DF';"
+          style="padding: 12px 16px; border: 1.5px solid #DCE2DF; border-radius: 12px; background-color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer;">
+          Es una comisión que cobra mi empresa por contratarme
+        </div>
+
+        <div role="button" tabindex="0"
+          onclick="var c=this.closest('.mp-15-card'); c.setAttribute('data-answered','1'); c.setAttribute('data-ok','1'); var fb=c.querySelector('.mp-15-fb'); fb.style.display='flex'; fb.style.backgroundColor='#E6FAF3'; fb.innerHTML='<span style=&quot;width:24px;height:24px;border-radius:50%;background:#14533C;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;&quot;>✓</span><div><strong style=&quot;color:#14533C;&quot;>Buena decisión:</strong> Exacto. En un empleo formal aportan tu patrón, el gobierno y tú, y todo va directo a tu cuenta individual.</div>'; var ans=document.querySelectorAll('#mp-html05-15 [data-answered=&quot;1&quot;]').length; var oks=document.querySelectorAll('#mp-html05-15 [data-ok=&quot;1&quot;]').length; document.getElementById('mp-15-score').textContent=ans+' de 5 decisiones · '+oks+' aciertos'; document.getElementById('mp-15-bar').style.width=(ans*20)+'%'; if(ans===5){document.getElementById('mp-15-end').style.display='block'; document.getElementById('mp-15-final-txt').textContent='Completaste las 5 decisiones con '+oks+' de 5 aciertos.';}"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); this.click();}"
+          onmouseover="this.style.borderColor='#8A2846';" onmouseout="this.style.borderColor='#DCE2DF';"
+          style="padding: 12px 16px; border: 1.5px solid #DCE2DF; border-radius: 12px; background-color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer;">
+          Es mi parte de la aportación obligatoria que se deposita en mi cuenta Afore
+        </div>
+      </div>
+
+      <div class="mp-15-fb" role="status" aria-live="polite" style="display: none; margin-top: 12px; padding: 14px; border-radius: 12px; font-size: 14px; line-height: 21px; gap: 10px; align-items: flex-start;"></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ESCENA 2: Ubicar en qué Afore está tu cuenta              -->
+    <!-- ========================================================= -->
+    <div class="mp-15-card" data-answered="0" data-ok="0" style="background-color: #F7F8F6; border: 1px solid #DCE2DF; border-radius: 16px; padding: 20px; margin-bottom: 18px;">
+      <span style="display: inline-block; background-color: #8A2846; color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;">
+        Decisión 2 de 5 · Ubica tu cuenta
+      </span>
+      <p style="font-size: 17px; line-height: 25px; font-weight: 700; color: #202624; margin: 0 0 14px 0;">
+        Nunca elegiste una Afore antes de empezar a trabajar. ¿Cómo sabes dónde está tu cuenta sin pagar un peso?
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div role="button" tabindex="0"
+          onclick="var c=this.closest('.mp-15-card'); c.setAttribute('data-answered','1'); c.setAttribute('data-ok','1'); var fb=c.querySelector('.mp-15-fb'); fb.style.display='flex'; fb.style.backgroundColor='#E6FAF3'; fb.innerHTML='<span style=&quot;width:24px;height:24px;border-radius:50%;background:#14533C;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;&quot;>✓</span><div><strong style=&quot;color:#14533C;&quot;>Buena decisión:</strong> AforeWeb, AforeMóvil y SARTEL (55 1328 5000) son los canales oficiales y gratuitos para ubicar tu cuenta con tu CURP y NSS.</div>'; var ans=document.querySelectorAll('#mp-html05-15 [data-answered=&quot;1&quot;]').length; var oks=document.querySelectorAll('#mp-html05-15 [data-ok=&quot;1&quot;]').length; document.getElementById('mp-15-score').textContent=ans+' de 5 decisiones · '+oks+' aciertos'; document.getElementById('mp-15-bar').style.width=(ans*20)+'%'; if(ans===5){document.getElementById('mp-15-end').style.display='block'; document.getElementById('mp-15-final-txt').textContent='Completaste las 5 decisiones con '+oks+' de 5 aciertos.';}"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); this.click();}"
+          onmouseover="this.style.borderColor='#8A2846';" onmouseout="this.style.borderColor='#DCE2DF';"
+          style="padding: 12px 16px; border: 1.5px solid #DCE2DF; border-radius: 12px; background-color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer;">
+          Consulto en AforeWeb, AforeMóvil o llamo a SARTEL (55 1328 5000) con mi CURP y NSS
+        </div>
+
+        <div role="button" tabindex="0"
+          onclick="var c=this.closest('.mp-15-card'); c.setAttribute('data-answered','1'); c.setAttribute('data-ok','0'); var fb=c.querySelector('.mp-15-fb'); fb.style.display='flex'; fb.style.backgroundColor='#FEF6E0'; fb.innerHTML='<span style=&quot;width:24px;height:24px;border-radius:50%;background:#D99B26;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;&quot;>!</span><div><strong style=&quot;color:#6B4A00;&quot;>Vale la pena revisarlo:</strong> Aunque no la elijas, CONSAR asigna tu cuenta a una Afore y puedes ubicarla gratis en AforeWeb, AforeMóvil o SARTEL.</div>'; var ans=document.querySelectorAll('#mp-html05-15 [data-answered=&quot;1&quot;]').length; var oks=document.querySelectorAll('#mp-html05-15 [data-ok=&quot;1&quot;]').length; document.getElementById('mp-15-score').textContent=ans+' de 5 decisiones · '+oks+' aciertos'; document.getElementById('mp-15-bar').style.width=(ans*20)+'%'; if(ans===5){document.getElementById('mp-15-end').style.display='block'; document.getElementById('mp-15-final-txt').textContent='Completaste las 5 decisiones con '+oks+' de 5 aciertos.';}"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); this.click();}"
+          onmouseover="this.style.borderColor='#8A2846';" onmouseout="this.style.borderColor='#DCE2DF';"
+          style="padding: 12px 16px; border: 1.5px solid #DCE2DF; border-radius: 12px; background-color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer;">
+          No tengo cuenta hasta que contrate un gestor que la dé de alta
+        </div>
+      </div>
+
+      <div class="mp-15-fb" role="status" aria-live="polite" style="display: none; margin-top: 12px; padding: 14px; border-radius: 12px; font-size: 14px; line-height: 21px; gap: 10px; align-items: flex-start;"></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ESCENA 3: Mensaje sospechoso de retiro rápido             -->
+    <!-- ========================================================= -->
+    <div class="mp-15-card" data-answered="0" data-ok="0" style="background-color: #F7F8F6; border: 1px solid #DCE2DF; border-radius: 16px; padding: 20px; margin-bottom: 18px;">
+      <span style="display: inline-block; background-color: #8A2846; color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;">
+        Decisión 3 de 5 · Seguridad de tus datos
+      </span>
+      <p style="font-size: 17px; line-height: 25px; font-weight: 700; color: #202624; margin: 0 0 14px 0;">
+        Te llega un mensaje directo: «Te tramitamos tu retiro de Afore hoy mismo, manda foto de tu INE y cobra en 24 horas por solo 15 % de comisión». ¿Qué haces?
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div role="button" tabindex="0"
+          onclick="var c=this.closest('.mp-15-card'); c.setAttribute('data-answered','1'); c.setAttribute('data-ok','0'); var fb=c.querySelector('.mp-15-fb'); fb.style.display='flex'; fb.style.backgroundColor='#FEF6E0'; fb.innerHTML='<span style=&quot;width:24px;height:24px;border-radius:50%;background:#D99B26;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;&quot;>!</span><div><strong style=&quot;color:#6B4A00;&quot;>Vale la pena revisarlo:</strong> Es una alerta de fraude: ningún trámite del SAR cobra comisión ni se gestiona por mensajes pidiendo tu INE.</div>'; var ans=document.querySelectorAll('#mp-html05-15 [data-answered=&quot;1&quot;]').length; var oks=document.querySelectorAll('#mp-html05-15 [data-ok=&quot;1&quot;]').length; document.getElementById('mp-15-score').textContent=ans+' de 5 decisiones · '+oks+' aciertos'; document.getElementById('mp-15-bar').style.width=(ans*20)+'%'; if(ans===5){document.getElementById('mp-15-end').style.display='block'; document.getElementById('mp-15-final-txt').textContent='Completaste las 5 decisiones con '+oks+' de 5 aciertos.';}"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); this.click();}"
+          onmouseover="this.style.borderColor='#8A2846';" onmouseout="this.style.borderColor='#DCE2DF';"
+          style="padding: 12px 16px; border: 1.5px solid #DCE2DF; border-radius: 12px; background-color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer;">
+          Mando mi INE para aprovechar antes de que cambien las reglas
+        </div>
+
+        <div role="button" tabindex="0"
+          onclick="var c=this.closest('.mp-15-card'); c.setAttribute('data-answered','1'); c.setAttribute('data-ok','1'); var fb=c.querySelector('.mp-15-fb'); fb.style.display='flex'; fb.style.backgroundColor='#E6FAF3'; fb.innerHTML='<span style=&quot;width:24px;height:24px;border-radius:50%;background:#14533C;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;&quot;>✓</span><div><strong style=&quot;color:#14533C;&quot;>Buena decisión:</strong> Proteges tu identidad. Todos los trámites en tu Afore son gratuitos y solo se realizan en canales oficiales.</div>'; var ans=document.querySelectorAll('#mp-html05-15 [data-answered=&quot;1&quot;]').length; var oks=document.querySelectorAll('#mp-html05-15 [data-ok=&quot;1&quot;]').length; document.getElementById('mp-15-score').textContent=ans+' de 5 decisiones · '+oks+' aciertos'; document.getElementById('mp-15-bar').style.width=(ans*20)+'%'; if(ans===5){document.getElementById('mp-15-end').style.display='block'; document.getElementById('mp-15-final-txt').textContent='Completaste las 5 decisiones con '+oks+' de 5 aciertos.';}"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); this.click();}"
+          onmouseover="this.style.borderColor='#8A2846';" onmouseout="this.style.borderColor='#DCE2DF';"
+          style="padding: 12px 16px; border: 1.5px solid #DCE2DF; border-radius: 12px; background-color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer;">
+          No envío mis datos, bloqueo el contacto y reporto en mi Afore
+        </div>
+      </div>
+
+      <div class="mp-15-fb" role="status" aria-live="polite" style="display: none; margin-top: 12px; padding: 14px; border-radius: 12px; font-size: 14px; line-height: 21px; gap: 10px; align-items: flex-start;"></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ESCENA 4: Verificar alta y salario real                   -->
+    <!-- ========================================================= -->
+    <div class="mp-15-card" data-answered="0" data-ok="0" style="background-color: #F7F8F6; border: 1px solid #DCE2DF; border-radius: 16px; padding: 20px; margin-bottom: 18px;">
+      <span style="display: inline-block; background-color: #8A2846; color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;">
+        Decisión 4 de 5 · Verifica tu alta
+      </span>
+      <p style="font-size: 17px; line-height: 25px; font-weight: 700; color: #202624; margin: 0 0 14px 0;">
+        Llevas dos meses en tu empleo formal y quieres comprobar que tus semanas y tu salario estén bien registrados en el IMSS. ¿Dónde lo revisas?
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div role="button" tabindex="0"
+          onclick="var c=this.closest('.mp-15-card'); c.setAttribute('data-answered','1'); c.setAttribute('data-ok','1'); var fb=c.querySelector('.mp-15-fb'); fb.style.display='flex'; fb.style.backgroundColor='#E6FAF3'; fb.innerHTML='<span style=&quot;width:24px;height:24px;border-radius:50%;background:#14533C;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;&quot;>✓</span><div><strong style=&quot;color:#14533C;&quot;>Buena decisión:</strong> En el portal del IMSS con tu CURP y NSS descargas tu constancia de semanas cotizadas y verificas tu Salario Base de Cotización.</div>'; var ans=document.querySelectorAll('#mp-html05-15 [data-answered=&quot;1&quot;]').length; var oks=document.querySelectorAll('#mp-html05-15 [data-ok=&quot;1&quot;]').length; document.getElementById('mp-15-score').textContent=ans+' de 5 decisiones · '+oks+' aciertos'; document.getElementById('mp-15-bar').style.width=(ans*20)+'%'; if(ans===5){document.getElementById('mp-15-end').style.display='block'; document.getElementById('mp-15-final-txt').textContent='Completaste las 5 decisiones con '+oks+' de 5 aciertos.';}"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); this.click();}"
+          onmouseover="this.style.borderColor='#8A2846';" onmouseout="this.style.borderColor='#DCE2DF';"
+          style="padding: 12px 16px; border: 1.5px solid #DCE2DF; border-radius: 12px; background-color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer;">
+          En el portal del IMSS con mi CURP y mi Número de Seguridad Social (NSS)
+        </div>
+
+        <div role="button" tabindex="0"
+          onclick="var c=this.closest('.mp-15-card'); c.setAttribute('data-answered','1'); c.setAttribute('data-ok','0'); var fb=c.querySelector('.mp-15-fb'); fb.style.display='flex'; fb.style.backgroundColor='#FEF6E0'; fb.innerHTML='<span style=&quot;width:24px;height:24px;border-radius:50%;background:#D99B26;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;&quot;>!</span><div><strong style=&quot;color:#6B4A00;&quot;>Vale la pena revisarlo:</strong> No tienes que esperar años; en el portal del IMSS puedes consultar tus semanas y salario cotizado en cualquier momento con tu CURP y NSS.</div>'; var ans=document.querySelectorAll('#mp-html05-15 [data-answered=&quot;1&quot;]').length; var oks=document.querySelectorAll('#mp-html05-15 [data-ok=&quot;1&quot;]').length; document.getElementById('mp-15-score').textContent=ans+' de 5 decisiones · '+oks+' aciertos'; document.getElementById('mp-15-bar').style.width=(ans*20)+'%'; if(ans===5){document.getElementById('mp-15-end').style.display='block'; document.getElementById('mp-15-final-txt').textContent='Completaste las 5 decisiones con '+oks+' de 5 aciertos.';}"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); this.click();}"
+          onmouseover="this.style.borderColor='#8A2846';" onmouseout="this.style.borderColor='#DCE2DF';"
+          style="padding: 12px 16px; border: 1.5px solid #DCE2DF; border-radius: 12px; background-color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer;">
+          Solo se puede saber hasta cumplir los 60 años
+        </div>
+      </div>
+
+      <div class="mp-15-fb" role="status" aria-live="polite" style="display: none; margin-top: 12px; padding: 14px; border-radius: 12px; font-size: 14px; line-height: 21px; gap: 10px; align-items: flex-start;"></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ESCENA 5: Trabajo por honorarios o freelance              -->
+    <!-- ========================================================= -->
+    <div class="mp-15-card" data-answered="0" data-ok="0" style="background-color: #F7F8F6; border: 1px solid #DCE2DF; border-radius: 16px; padding: 20px; margin-bottom: 24px;">
+      <span style="display: inline-block; background-color: #8A2846; color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;">
+        Decisión 5 de 5 · Trabajo independiente
+      </span>
+      <p style="font-size: 17px; line-height: 25px; font-weight: 700; color: #202624; margin: 0 0 14px 0;">
+        Además de tu empleo o mientras trabajas por honorarios, decides empezar a ahorrar por tu cuenta desde hoy. ¿Qué ventaja clave ganas?
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div role="button" tabindex="0"
+          onclick="var c=this.closest('.mp-15-card'); c.setAttribute('data-answered','1'); c.setAttribute('data-ok','1'); var fb=c.querySelector('.mp-15-fb'); fb.style.display='flex'; fb.style.backgroundColor='#E6FAF3'; fb.innerHTML='<span style=&quot;width:24px;height:24px;border-radius:50%;background:#14533C;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;&quot;>✓</span><div><strong style=&quot;color:#14533C;&quot;>Buena decisión:</strong> El tiempo y el interés compuesto trabajan a tu favor: cada año de ventaja genera rendimientos sobre rendimientos en tu Siefore.</div>'; var ans=document.querySelectorAll('#mp-html05-15 [data-answered=&quot;1&quot;]').length; var oks=document.querySelectorAll('#mp-html05-15 [data-ok=&quot;1&quot;]').length; document.getElementById('mp-15-score').textContent=ans+' de 5 decisiones · '+oks+' aciertos'; document.getElementById('mp-15-bar').style.width=(ans*20)+'%'; if(ans===5){document.getElementById('mp-15-end').style.display='block'; document.getElementById('mp-15-final-txt').textContent='Completaste las 5 decisiones con '+oks+' de 5 aciertos.';}"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); this.click();}"
+          onmouseover="this.style.borderColor='#8A2846';" onmouseout="this.style.borderColor='#DCE2DF';"
+          style="padding: 12px 16px; border: 1.5px solid #DCE2DF; border-radius: 12px; background-color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer;">
+          Más años de interés compuesto para que los rendimientos crezcan sobre rendimientos
+        </div>
+
+        <div role="button" tabindex="0"
+          onclick="var c=this.closest('.mp-15-card'); c.setAttribute('data-answered','1'); c.setAttribute('data-ok','0'); var fb=c.querySelector('.mp-15-fb'); fb.style.display='flex'; fb.style.backgroundColor='#FEF6E0'; fb.innerHTML='<span style=&quot;width:24px;height:24px;border-radius:50%;background:#D99B26;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;&quot;>!</span><div><strong style=&quot;color:#6B4A00;&quot;>Vale la pena revisarlo:</strong> Puedes ahorrar a cualquier edad, pero empezar temprano te da décadas de interés compuesto que multiplican tu ahorro.</div>'; var ans=document.querySelectorAll('#mp-html05-15 [data-answered=&quot;1&quot;]').length; var oks=document.querySelectorAll('#mp-html05-15 [data-ok=&quot;1&quot;]').length; document.getElementById('mp-15-score').textContent=ans+' de 5 decisiones · '+oks+' aciertos'; document.getElementById('mp-15-bar').style.width=(ans*20)+'%'; if(ans===5){document.getElementById('mp-15-end').style.display='block'; document.getElementById('mp-15-final-txt').textContent='Completaste las 5 decisiones con '+oks+' de 5 aciertos.';}"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); this.click();}"
+          onmouseover="this.style.borderColor='#8A2846';" onmouseout="this.style.borderColor='#DCE2DF';"
+          style="padding: 12px 16px; border: 1.5px solid #DCE2DF; border-radius: 12px; background-color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer;">
+          Ninguna, porque si no ahorro miles de pesos desde el inicio no se generan rendimientos
+        </div>
+      </div>
+
+      <div class="mp-15-fb" role="status" aria-live="polite" style="display: none; margin-top: 12px; padding: 14px; border-radius: 12px; font-size: 14px; line-height: 21px; gap: 10px; align-items: flex-start;"></div>
+    </div>
+
+    <!-- Banner de cierre al completar las 5 decisiones -->
+    <div id="mp-15-end" role="status" aria-live="polite" style="display: none; background-color: #E6FAF3; border: 1.5px solid #50E3C2; border-radius: 16px; padding: 20px; margin-bottom: 24px;">
+      <div style="font-size: 18px; font-weight: 700; color: #14533C; margin-bottom: 4px;">
+        ✓ ¡Completaste Tu primer día en el SAR!
+      </div>
+      <p id="mp-15-final-txt" style="font-size: 15px; color: #202624; margin: 0;">
+        Completaste las 5 decisiones. Ya estás listo para presentar el Reto del Nivel 1 y ganar tu insignia Explorador del SAR.
+      </p>
+    </div>
+
+    <!-- Botón único de avance a 1.6 Reto (calificada) -->
+    <div style="text-align: center;">
+      <a
+        href="#next-section"
+        onclick="var nextBtn = document.querySelector('.sequence-nav-button.button-next, .sequence-bottom .button-next, button.next-button, a.next-button'); if(nextBtn){ nextBtn.click(); return false; }"
+        onmouseover="this.style.backgroundColor='#6E1E37';"
+        onmouseout="this.style.backgroundColor='#8A2846';"
+        style="display: inline-flex; align-items: center; justify-content: center; background-color: #8A2846; color: #FFFFFF; text-decoration: none; font-size: 15px; line-height: 22px; font-weight: 700; padding: 12px 32px; border-radius: 10px; min-height: 48px; min-width: 240px; box-sizing: border-box; transition: background-color 0.15s ease;"
+      >
+        Ir al Reto 1.6 →
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Pie institucional -->
+  <p style="margin: 16px 0 0 0; font-size: 12px; line-height: 18px; color: #4E5854; text-align: center;">
+    Información clara. Decisiones que son tuyas. · CONSAR · Educación previsional
+  </p>
+
+</section>
+
+</body>
+</html>
