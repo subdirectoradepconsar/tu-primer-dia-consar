@@ -3,232 +3,944 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tu primer día en el SAR · Juego interactivo</title>
+  <title>Simulador Oficial 3 Calculadoras CONSAR (IMSS · ISSSTE · Independientes)</title>
 </head>
 <body style="margin: 0; background-color: #F7F8F6;">
 
-<!-- Subsección 1.5 · Juego interactivo: Tu primer día en el SAR (HTML-05) | Bloque HTML completo 100% inline | Tu Cuenta Afore en Modo Pro -->
+<!-- Subsección 1.1 · Unidad Practica (1.1-C) · Título + Simulador Oficial 3 Calculadoras CONSAR (IMSS · ISSSTE · Independientes) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 
-<section id="mp-html05-15" style="background-color: #F7F8F6; color: #202624; font-family: 'Noto Sans', Arial, sans-serif; padding: 24px 16px; border-radius: 16px; max-width: 960px; margin: 0 auto; box-sizing: border-box; line-height: 1.5;">
+<div id="mp-consar-sim-11c" style="background-color: #F7F8F6; color: #202624; font-family: 'Noto Sans', Arial, sans-serif; padding: 24px 16px; border-radius: 16px; max-width: 960px; margin: 0 auto; box-sizing: border-box; line-height: 1.5;">
+  <style>
+    #mp-consar-sim-11c * { box-sizing: border-box; }
+    #mp-consar-sim-11c .mp-shell {
+      background-color: #FFFFFF;
+      border: 1px solid #DCE2DF;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    #mp-consar-sim-11c .mp-badge {
+      display: inline-block;
+      background-color: #E6FAF3;
+      color: #14533C;
+      font-size: 12px;
+      line-height: 18px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    #mp-consar-sim-11c .mp-title {
+      font-size: 32px;
+      line-height: 40px;
+      font-weight: 700;
+      color: #202624;
+      margin: 0 0 8px 0;
+    }
+    #mp-consar-sim-11c .mp-sub {
+      font-size: 16px;
+      line-height: 24px;
+      color: #4E5854;
+      margin: 0 0 20px 0;
+    }
+    #mp-consar-sim-11c .mp-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    #mp-consar-sim-11c .mp-tab {
+      min-height: 52px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #DCE2DF;
+      background-color: #F7F8F6;
+      color: #202624;
+      font-family: 'Noto Sans', Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    #mp-consar-sim-11c .mp-tab.is-active {
+      background-color: #8A2846;
+      border-color: #8A2846;
+      color: #FFFFFF;
+    }
+    #mp-consar-sim-11c .mp-panel { display: none; }
+    #mp-consar-sim-11c .mp-panel.is-active { display: block; }
 
-  <div style="background-color: #FFFFFF; border: 1px solid #DCE2DF; border-radius: 16px; padding: 24px; box-sizing: border-box;">
+    #mp-consar-sim-11c .mp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    #mp-consar-sim-11c .mp-field {
+      background-color: #F7F8F6;
+      border: 1px solid #DCE2DF;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    #mp-consar-sim-11c .mp-field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    #mp-consar-sim-11c .mp-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #202624;
+    }
+    #mp-consar-sim-11c .mp-val-pill {
+      font-size: 14px;
+      font-weight: 700;
+      color: #8A2846;
+      background-color: #FFFFFF;
+      border: 1px solid #DCE2DF;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    #mp-consar-sim-11c select,
+    #mp-consar-sim-11c input[type="number"],
+    #mp-consar-sim-11c input[type="text"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #B8C2BD;
+      background-color: #FFFFFF;
+      font-family: 'Noto Sans', Arial, sans-serif;
+      font-size: 15px;
+      color: #202624;
+    }
+    #mp-consar-sim-11c input[type="range"] {
+      width: 100%;
+      accent-color: #8A2846;
+      cursor: pointer;
+      height: 8px;
+    }
+    #mp-consar-sim-11c .mp-pill-group {
+      display: flex;
+      gap: 8px;
+    }
+    #mp-consar-sim-11c .mp-choice-btn {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid #B8C2BD;
+      background-color: #FFFFFF;
+      color: #202624;
+      font-family: 'Noto Sans', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #mp-consar-sim-11c .mp-choice-btn.is-on {
+      background-color: #8A2846;
+      border-color: #8A2846;
+      color: #FFFFFF;
+    }
 
-    <!-- Encabezado -->
-    <span style="display: inline-block; background-color: #E6FAF3; color: #14533C; font-size: 12px; line-height: 18px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;">
-      1.5 · Juego interactivo · Sin calificación
-    </span>
-    <h2 style="font-size: 32px; line-height: 40px; font-weight: 700; color: #202624; margin: 0 0 8px 0;">
-      Tu primer día en el SAR
-    </h2>
-    <p style="font-size: 16px; line-height: 24px; color: #4E5854; margin: 0 0 20px 0;">
-      Toma cinco decisiones reales desde tu primer ingreso y comprueba qué tan listo estás para el Reto del Nivel 1.
+    #mp-consar-sim-11c .mp-results {
+      background-color: #E6FAF3;
+      border: 1.5px solid #50E3C2;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    #mp-consar-sim-11c .mp-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    #mp-consar-sim-11c .mp-kpi {
+      background-color: #FFFFFF;
+      border: 1px solid #DCE2DF;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    #mp-consar-sim-11c .mp-kpi-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #4E5854;
+      margin-bottom: 4px;
+    }
+    #mp-consar-sim-11c .mp-kpi-num {
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 700;
+      color: #8A2846;
+    }
+    #mp-consar-sim-11c .mp-kpi-sub {
+      font-size: 12px;
+      color: #4E5854;
+      margin-top: 2px;
+    }
+    #mp-consar-sim-11c .mp-bar-wrap {
+      background-color: #FFFFFF;
+      border: 1px solid #DCE2DF;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    #mp-consar-sim-11c .mp-track {
+      width: 100%;
+      height: 24px;
+      background-color: #E2E7E4;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin: 8px 0;
+    }
+    #mp-consar-sim-11c .mp-alert {
+      background-color: #FFFFFF;
+      border-left: 4px solid #8A2846;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #202624;
+      margin-top: 12px;
+    }
+    #mp-consar-sim-11c .mp-hormiga {
+      background-color: #F7F8F6;
+      border: 1px solid #DCE2DF;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    #mp-consar-sim-11c .mp-meta-box {
+      background-color: #FFFFFF;
+      border: 2px solid #DCE2DF;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+    #mp-consar-sim-11c .mp-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    #mp-consar-sim-11c .mp-meta-btn {
+      min-height: 44px;
+      padding: 10px 20px;
+      background-color: #D7F75B;
+      color: #202624;
+      border: 1px solid #B8D843;
+      border-radius: 10px;
+      font-family: 'Noto Sans', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media (max-width: 640px) {
+      #mp-consar-sim-11c .mp-tabs { grid-template-columns: 1fr; }
+      #mp-consar-sim-11c .mp-title { font-size: 28px; line-height: 36px; }
+    }
+  </style>
+
+  <div class="mp-shell">
+    <!-- Encabezado unido en un solo bloque -->
+    <span class="mp-badge">1.1 · Practica · Simulador CONSAR</span>
+    <h2 class="mp-title">Compara dos caminos</h2>
+    <p class="mp-sub">Mueve los controles y compara en las tres calculadoras oficiales de CONSAR: <strong>IMSS</strong>, <strong>ISSSTE</strong> e <strong>Independientes</strong>.</p>
+
+    <!-- Selector de las 3 Calculadoras CONSAR -->
+    <div class="mp-tabs" role="tablist" aria-label="Calculadoras de Ahorro y Retiro CONSAR">
+      <button type="button" class="mp-tab is-active" role="tab" aria-selected="true" data-calc="imss">1. Cotizo al IMSS</button>
+      <button type="button" class="mp-tab" role="tab" aria-selected="false" data-calc="issste">2. Cotizo al ISSSTE</button>
+      <button type="button" class="mp-tab" role="tab" aria-selected="false" data-calc="indep">3. Independiente</button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CALCULADORA 1: IMSS (LSS 1997 / Reforma 2020 · CONSAR)    -->
+    <!-- ========================================================= -->
+    <div id="panel-imss" class="mp-panel is-active">
+      <div class="mp-grid">
+        <div class="mp-field">
+          <div class="mp-field-head">
+            <label for="imss-afore" class="mp-label">Afore (comisión 2026)</label>
+            <span id="imss-com-pill" class="mp-val-pill">0.54 %</span>
+          </div>
+          <select id="imss-afore">
+            <option value="0.54">Azteca (0.54 %)</option>
+            <option value="0.54">Banamex (0.54 %)</option>
+            <option value="0.54">Coppel (0.54 %)</option>
+            <option value="0.54">Inbursa (0.54 %)</option>
+            <option value="0.54">Invercap (0.54 %)</option>
+            <option value="0.52">PENSIONISSSTE (0.52 %)</option>
+            <option value="0.54">Principal (0.54 %)</option>
+            <option value="0.54" selected>Profuturo (0.54 %)</option>
+            <option value="0.54">SURA (0.54 %)</option>
+            <option value="0.54">XXI Banorte (0.54 %)</option>
+          </select>
+        </div>
+
+        <div class="mp-field">
+          <div class="mp-field-head">
+            <label for="imss-sbc" class="mp-label">Salario Base de Cotización mensual</label>
+            <span id="imss-sbc-pill" class="mp-val-pill">$12,000</span>
+          </div>
+          <input id="imss-sbc" type="range" min="9583" max="87982" step="500" value="12000">
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:#4E5854; margin-top:4px;">
+            <span>1 SM ($9,583)</span>
+            <span>Tope 25 UMA ($87,982)</span>
+          </div>
+        </div>
+
+        <div class="mp-field">
+          <div class="mp-field-head">
+            <label for="imss-age" class="mp-label">Edad actual</label>
+            <span id="imss-age-pill" class="mp-val-pill">22 años</span>
+          </div>
+          <input id="imss-age" type="range" min="18" max="59" step="1" value="22">
+        </div>
+
+        <div class="mp-field">
+          <div class="mp-field-head">
+            <label for="imss-ret-age" class="mp-label">Edad de retiro (60 a 67)</label>
+            <span id="imss-ret-pill" class="mp-val-pill">65 años</span>
+          </div>
+          <input id="imss-ret-age" type="range" min="60" max="67" step="1" value="65">
+        </div>
+
+        <div class="mp-field">
+          <div class="mp-field-head">
+            <label for="imss-saldo" class="mp-label">Saldo actual en cuenta Afore ($)</label>
+          </div>
+          <input id="imss-saldo" type="number" min="0" max="5000000" step="1000" value="0">
+        </div>
+
+        <div class="mp-field">
+          <div class="mp-field-head">
+            <label for="imss-sem" class="mp-label">Semanas cotizadas actuales</label>
+            <span id="imss-sem-pill" class="mp-val-pill">52 sem.</span>
+          </div>
+          <input id="imss-sem" type="range" min="0" max="1500" step="25" value="52">
+        </div>
+
+        <div class="mp-field">
+          <div class="mp-field-head">
+            <span class="mp-label">Género (esperanza de vida URV)</span>
+          </div>
+          <div class="mp-pill-group">
+            <button type="button" class="mp-choice-btn is-on" data-imss-sex="M">Mujer</button>
+            <button type="button" class="mp-choice-btn" data-imss-sex="H">Hombre</button>
+          </div>
+        </div>
+
+        <div class="mp-field">
+          <div class="mp-field-head">
+            <span class="mp-label">Rendimiento real antes de comisión</span>
+          </div>
+          <div class="mp-pill-group">
+            <button type="button" class="mp-choice-btn is-on" data-imss-rate="0.04">4 % anual</button>
+            <button type="button" class="mp-choice-btn" data-imss-rate="0.05">5 % anual</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resultados IMSS -->
+      <div class="mp-results" aria-live="polite">
+        <div class="mp-kpi-grid">
+          <div class="mp-kpi">
+            <div class="mp-kpi-title">Saldo estimado al retiro</div>
+            <div id="imss-out-saldo" class="mp-kpi-num">$0</div>
+            <div id="imss-out-cuota" class="mp-kpi-sub">Aportación RCV: 0 % del SBC</div>
+          </div>
+          <div class="mp-kpi">
+            <div class="mp-kpi-title">Pensión mensual estimada</div>
+            <div id="imss-out-pension" class="mp-kpi-num">$0</div>
+            <div class="mp-kpi-sub">Modalidad Renta Vitalicia (sin beneficiarios)</div>
+          </div>
+          <div class="mp-kpi">
+            <div class="mp-kpi-title">Tasa de reemplazo</div>
+            <div id="imss-out-tr" class="mp-kpi-num">0 %</div>
+            <div id="imss-out-semanas" class="mp-kpi-sub">Semanas estimadas al retiro: 0</div>
+          </div>
+        </div>
+
+        <div class="mp-bar-wrap">
+          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
+            <span style="color:#8A2846;">Aportaciones + Saldo inicial</span>
+            <span style="color:#14533C;">Rendimientos netos generados</span>
+          </div>
+          <div class="mp-track">
+            <div id="imss-bar-ap" style="background-color:#8A2846; width:50%; transition:width 0.25s;"></div>
+            <div id="imss-bar-re" style="background-color:#50E3C2; width:50%; transition:width 0.25s;"></div>
+          </div>
+          <div id="imss-bar-txt" style="font-size:13px; color:#4E5854;"></div>
+        </div>
+
+        <div id="imss-status-msg" class="mp-alert"></div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CALCULADORA 2: ISSSTE (Cuentas Individuales · CONSAR)     -->
+    <!-- ========================================================= -->
+    <div id="panel-issste" class="mp-panel">
+      <div class="mp-grid">
+        <div class="mp-field">
+          <div class="mp-field-head">
+            <label for="issste-afore" class="mp-label">Afore (comisión 2026)</label>
+            <span id="issste-com-pill" class="mp-val-pill">0.52 %</span>
+          </div>
+          <select id="issste-afore">
+            <option value="0.52" selected>PENSIONISSSTE (0.52 %)</option>
+            <option value="0.54">Azteca (0.54 %)</option>
+            <option value="0.54">Banamex (0.54 %)</option>
+            <option value="0.54">Coppel (0.54 %)</option>
+            <option value="0.54">Inbursa (0.54 %)</option>
+            <option value="0.54">Invercap (0.54 %)</option>
+            <option value="0.54">Principal (0.54 %)</option>
+            <option value="0.54">Profuturo (0.54 %)</option>
+            <option value="0.54">SURA (0.54 %)</option>
+            <option value="0.54">XXI Banorte (0.54 %)</option>
+          </select>
+        </div>
+
+        <div class="mp-field">
+          <div class="mp-field-head">
+            <label for="issste-sbc" class="mp-label">Sueldo Básico mensual ISSSTE</label>
+            <span id="issste-sbc-pill" class="mp-val-pill">$14,000</span>
+          </div>
+          <input id="issste-sbc" type="range" min="9583" max="35193" step="500" value="14000">
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:#4E5854; margin-top:4px;">
+            <span>$9,583</span>
+            <span>Tope 10 UMA ($35,193)</span>
+          </div>
+        </div>
+
+        <div class="mp-field">
+          <div class="mp-field-head">
+            <label for="issste-age" class="mp-label">Edad actual</label>
+            <span id="issste-age-pill" class="mp-val-pill">25 años</span>
+          </div>
+          <input id="issste-age" type="range" min="18" max="62" step="1" value="25">
+        </div>
+
+        <div class="mp-field">
+          <div class="mp-field-head">
+            <label for="issste-ret-age" class="mp-label">Edad de retiro (65 a 67)</label>
+            <span id="issste-ret-pill" class="mp-val-pill">65 años</span>
+          </div>
+          <input id="issste-ret-age" type="range" min="65" max="67" step="1" value="65">
+        </div>
+
+        <div class="mp-field">
+          <div class="mp-field-head">
+            <label for="issste-anios" class="mp-label">Años cotizados actuales</label>
+            <span id="issste-anios-pill" class="mp-val-pill">1 año</span>
+          </div>
+          <input id="issste-anios" type="range" min="0" max="30" step="1" value="1">
+        </div>
+
+        <div class="mp-field">
+          <div class="mp-field-head">
+            <span class="mp-label">Ahorro Solidario ($1 tuyo = $3.25 dependencia)</span>
+          </div>
+          <div class="mp-pill-group">
+            <button type="button" class="mp-choice-btn is-on" data-issste-sol="0">0 %</button>
+            <button type="button" class="mp-choice-btn" data-issste-sol="0.01">1 % (+3.25%)</button>
+            <button type="button" class="mp-choice-btn" data-issste-sol="0.02">2 % (+6.50%)</button>
+          </div>
+        </div>
+
+        <div class="mp-field">
+          <div class="mp-field-head">
+            <label for="issste-saldo" class="mp-label">Saldo actual Afore + Bono Pensión ($)</label>
+          </div>
+          <input id="issste-saldo" type="number" min="0" max="5000000" step="1000" value="0">
+        </div>
+
+        <div class="mp-field">
+          <div class="mp-field-head">
+            <span class="mp-label">Género y Rendimiento real</span>
+          </div>
+          <div class="mp-pill-group" style="margin-bottom:6px;">
+            <button type="button" class="mp-choice-btn is-on" data-issste-sex="M">Mujer</button>
+            <button type="button" class="mp-choice-btn" data-issste-sex="H">Hombre</button>
+          </div>
+          <div class="mp-pill-group">
+            <button type="button" class="mp-choice-btn is-on" data-issste-rate="0.04">4 %</button>
+            <button type="button" class="mp-choice-btn" data-issste-rate="0.05">5 %</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resultados ISSSTE -->
+      <div class="mp-results" aria-live="polite">
+        <div class="mp-kpi-grid">
+          <div class="mp-kpi">
+            <div class="mp-kpi-title">Saldo estimado al retiro</div>
+            <div id="issste-out-saldo" class="mp-kpi-num">$0</div>
+            <div id="issste-out-cuota" class="mp-kpi-sub">Aportación total: 11.30 % del Sueldo Básico</div>
+          </div>
+          <div class="mp-kpi">
+            <div class="mp-kpi-title">Pensión mensual estimada</div>
+            <div id="issste-out-pension" class="mp-kpi-num">$0</div>
+            <div class="mp-kpi-sub">Retiro Programado (sin beneficiarios)</div>
+          </div>
+          <div class="mp-kpi">
+            <div class="mp-kpi-title">Tasa de reemplazo</div>
+            <div id="issste-out-tr" class="mp-kpi-num">0 %</div>
+            <div id="issste-out-anios" class="mp-kpi-sub">Años cotizados al retiro: 0</div>
+          </div>
+        </div>
+
+        <div id="issste-status-msg" class="mp-alert"></div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- CALCULADORA 3: INDEPENDIENTES (4 % real · 0.539 % com.)   -->
+    <!-- ========================================================= -->
+    <div id="panel-indep" class="mp-panel">
+      <div class="mp-grid">
+        <div class="mp-field">
+          <div class="mp-field-head">
+            <label for="ind-age" class="mp-label">Edad actual (empiezas hoy)</label>
+            <span id="ind-age-pill" class="mp-val-pill">21 años</span>
+          </div>
+          <input id="ind-age" type="range" min="18" max="55" step="1" value="21">
+        </div>
+
+        <div class="mp-field">
+          <div class="mp-field-head">
+            <label for="ind-ret-age" class="mp-label">Edad de retiro</label>
+            <span id="ind-ret-pill" class="mp-val-pill">65 años</span>
+          </div>
+          <input id="ind-ret-age" type="range" min="60" max="67" step="1" value="65">
+        </div>
+
+        <div class="mp-field">
+          <div class="mp-field-head">
+            <label for="ind-save" class="mp-label">Ahorro voluntario al mes</label>
+            <span id="ind-save-pill" class="mp-val-pill">$500</span>
+          </div>
+          <input id="ind-save" type="range" min="100" max="5000" step="50" value="500">
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:#4E5854; margin-top:4px;">
+            <span>$100</span>
+            <span>$5,000</span>
+          </div>
+        </div>
+
+        <div class="mp-field">
+          <div class="mp-field-head">
+            <label for="ind-saldo" class="mp-label">Saldo actual en tu Afore ($)</label>
+          </div>
+          <input id="ind-saldo" type="number" min="0" max="5000000" step="500" value="0">
+        </div>
+      </div>
+
+      <!-- Resultados Independientes + Comparación 10 años después -->
+      <div class="mp-results" aria-live="polite">
+        <div class="mp-kpi-grid">
+          <div class="mp-kpi">
+            <div class="mp-kpi-title">Si empiezas hoy (<span id="ind-lbl-now">21</span> años)</div>
+            <div id="ind-out-now" class="mp-kpi-num">$0</div>
+            <div id="ind-out-pen-now" class="mp-kpi-sub">Mensualidad 1er año: $0</div>
+          </div>
+          <div class="mp-kpi">
+            <div class="mp-kpi-title">10 años después (<span id="ind-lbl-later">31</span> años)</div>
+            <div id="ind-out-later" class="mp-kpi-num" style="color:#14533C;">$0</div>
+            <div id="ind-out-pen-later" class="mp-kpi-sub">Mensualidad 1er año: $0</div>
+          </div>
+          <div class="mp-kpi" style="background-color:#FFFFFF; border-color:#8A2846;">
+            <div class="mp-kpi-title">Ventaja por empezar antes</div>
+            <div id="ind-out-diff" class="mp-kpi-num">+$0</div>
+            <div class="mp-kpi-sub">Rendimiento real 4 % · Comisión 0.539 %</div>
+          </div>
+        </div>
+
+        <div class="mp-bar-wrap">
+          <div style="font-size:13px; font-weight:700; color:#202624; margin-bottom:4px;">Comparación visual de saldo acumulado al retiro</div>
+          <div style="font-size:12px; color:#8A2846; font-weight:700;">Empiezas hoy</div>
+          <div class="mp-track" style="height:18px; margin:4px 0 8px 0;">
+            <div id="ind-bar-now" style="background-color:#8A2846; width:100%; border-radius:999px;"></div>
+          </div>
+          <div style="font-size:12px; color:#14533C; font-weight:700;">Empiezas 10 años después</div>
+          <div class="mp-track" style="height:18px; margin:4px 0 0 0;">
+            <div id="ind-bar-later" style="background-color:#50E3C2; width:60%; border-radius:999px; transition:width 0.25s;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MÓDULO TRANSVERSAL CONSAR: GASTO HORMIGA -> AHORRO EXTRA  -->
+    <!-- ========================================================= -->
+    <div class="mp-hormiga">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <div>
+          <strong style="font-size:15px; color:#202624;">¿Alguna vez has notado el impacto del gasto hormiga?</strong>
+          <div style="font-size:13px; color:#4E5854;">Suma ahorro voluntario mensual ajustando consumos pequeños (supuesto CONSAR):</div>
+        </div>
+        <div style="background-color:#E6FAF3; border:1px solid #50E3C2; border-radius:10px; padding:6px 12px; font-size:14px;">
+          Ahorro extra al mes: <strong id="gh-monthly" style="color:#8A2846;">$0</strong> → Al retiro suma: <strong id="gh-future" style="color:#14533C;">+$0</strong>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px;">
+        <label style="background:#FFFFFF; border:1px solid #DCE2DF; border-radius:10px; padding:10px; font-size:13px; display:block;">
+          <strong>Café fuera ($45 c/u)</strong>
+          <input type="number" class="gh-item" data-price="45" min="0" max="30" value="0" style="margin-top:6px; min-height:38px;">
+        </label>
+        <label style="background:#FFFFFF; border:1px solid #DCE2DF; border-radius:10px; padding:10px; font-size:13px; display:block;">
+          <strong>Refresco / botana ($25 c/u)</strong>
+          <input type="number" class="gh-item" data-price="25" min="0" max="30" value="0" style="margin-top:6px; min-height:38px;">
+        </label>
+        <label style="background:#FFFFFF; border:1px solid #DCE2DF; border-radius:10px; padding:10px; font-size:13px; display:block;">
+          <strong>Comida rápida ($120 c/u)</strong>
+          <input type="number" class="gh-item" data-price="120" min="0" max="20" value="0" style="margin-top:6px; min-height:38px;">
+        </label>
+        <label style="background:#FFFFFF; border:1px solid #DCE2DF; border-radius:10px; padding:10px; font-size:13px; display:block;">
+          <strong>Antojo / app delivery ($90 c/u)</strong>
+          <input type="number" class="gh-item" data-price="90" min="0" max="20" value="0" style="margin-top:6px; min-height:38px;">
+        </label>
+      </div>
+    </div>
+
+    <!-- Nota fija literal del documento -->
+    <p style="font-size: 13px; line-height: 19px; color: #4E5854; margin: 0 0 20px 0;">
+      Ejemplo con rendimiento real supuesto de 4 % anual, en pesos de hoy. Es una ilustración, no una proyección de tu cuenta. Supuestos CONSAR: densidad de cotización del 80 % en IMSS/ISSSTE, comisiones 2026 autorizadas por CONSAR (0.52 % PENSIONISSSTE / 0.54 % resto / 0.539 % Independientes) y sin considerar beneficiarios.
     </p>
 
-    <!-- Barra de progreso del juego -->
-    <div style="background-color: #F7F8F6; border: 1px solid #DCE2DF; border-radius: 12px; padding: 14px 16px; margin-bottom: 24px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 14px; font-weight: 700;">
-        <span style="color: #202624;">Decisiones resueltas</span>
-        <span id="mp-15-score" style="color: #8A2846;">0 de 5 decisiones · 0 aciertos</span>
+    <!-- Cierre literal para guardar meta (Niveles 3, 4 y 5) -->
+    <div class="mp-meta-box">
+      <label for="mp-goal-input" style="display: block; font-size: 15px; line-height: 22px; font-weight: 600; color: #202624;">
+        Escribe una meta para tu yo del futuro: viajar, tener casa propia, vivir con tranquilidad. La retomamos en los niveles 3, 4 y 5.
+      </label>
+      <div class="mp-meta-row">
+        <input id="mp-goal-input" type="text" maxlength="120" placeholder="Ej. Tener casa propia y viajar tranquilo" style="flex: 1 1 240px;">
+        <button id="mp-goal-save" type="button" class="mp-meta-btn">Guardar meta</button>
       </div>
-      <div style="width: 100%; height: 10px; background-color: #E2E7E4; border-radius: 999px; overflow: hidden;">
-        <div id="mp-15-bar" style="width: 0%; height: 100%; background-color: #8A2846; transition: width 0.25s ease;"></div>
-      </div>
+      <p id="mp-goal-feedback" style="font-size: 13px; color: #14533C; font-weight: 600; margin: 8px 0 0 0; display: none;"></p>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- ESCENA 1: El primer recibo de nómina                      -->
-    <!-- ========================================================= -->
-    <div class="mp-15-card" data-answered="0" data-ok="0" style="background-color: #F7F8F6; border: 1px solid #DCE2DF; border-radius: 16px; padding: 20px; margin-bottom: 18px;">
-      <span style="display: inline-block; background-color: #8A2846; color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;">
-        Decisión 1 de 5 · Tu recibo de nómina
-      </span>
-      <p style="font-size: 17px; line-height: 25px; font-weight: 700; color: #202624; margin: 0 0 14px 0;">
-        Recibes tu primer recibo de nómina formal y notas un descuento de ley para tu retiro. ¿Qué significa?
-      </p>
-
-      <div style="display: flex; flex-direction: column; gap: 10px;">
-        <div role="button" tabindex="0"
-          onclick="var c=this.closest('.mp-15-card'); c.setAttribute('data-answered','1'); c.setAttribute('data-ok','0'); var fb=c.querySelector('.mp-15-fb'); fb.style.display='flex'; fb.style.backgroundColor='#FEF6E0'; fb.innerHTML='<span style=&quot;width:24px;height:24px;border-radius:50%;background:#D99B26;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;&quot;>!</span><div><strong style=&quot;color:#6B4A00;&quot;>Vale la pena revisarlo:</strong> No es un cobro perdido ni comisión; es tu aportación obligatoria que se suma a lo que ponen tu patrón y el gobierno en tu cuenta Afore.</div>'; var ans=document.querySelectorAll('#mp-html05-15 [data-answered=&quot;1&quot;]').length; var oks=document.querySelectorAll('#mp-html05-15 [data-ok=&quot;1&quot;]').length; document.getElementById('mp-15-score').textContent=ans+' de 5 decisiones · '+oks+' aciertos'; document.getElementById('mp-15-bar').style.width=(ans*20)+'%'; if(ans===5){document.getElementById('mp-15-end').style.display='block'; document.getElementById('mp-15-final-txt').textContent='Completaste las 5 decisiones con '+oks+' de 5 aciertos.';}"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); this.click();}"
-          onmouseover="this.style.borderColor='#8A2846';" onmouseout="this.style.borderColor='#DCE2DF';"
-          style="padding: 12px 16px; border: 1.5px solid #DCE2DF; border-radius: 12px; background-color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer;">
-          Es una comisión que cobra mi empresa por contratarme
-        </div>
-
-        <div role="button" tabindex="0"
-          onclick="var c=this.closest('.mp-15-card'); c.setAttribute('data-answered','1'); c.setAttribute('data-ok','1'); var fb=c.querySelector('.mp-15-fb'); fb.style.display='flex'; fb.style.backgroundColor='#E6FAF3'; fb.innerHTML='<span style=&quot;width:24px;height:24px;border-radius:50%;background:#14533C;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;&quot;>✓</span><div><strong style=&quot;color:#14533C;&quot;>Buena decisión:</strong> Exacto. En un empleo formal aportan tu patrón, el gobierno y tú, y todo va directo a tu cuenta individual.</div>'; var ans=document.querySelectorAll('#mp-html05-15 [data-answered=&quot;1&quot;]').length; var oks=document.querySelectorAll('#mp-html05-15 [data-ok=&quot;1&quot;]').length; document.getElementById('mp-15-score').textContent=ans+' de 5 decisiones · '+oks+' aciertos'; document.getElementById('mp-15-bar').style.width=(ans*20)+'%'; if(ans===5){document.getElementById('mp-15-end').style.display='block'; document.getElementById('mp-15-final-txt').textContent='Completaste las 5 decisiones con '+oks+' de 5 aciertos.';}"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); this.click();}"
-          onmouseover="this.style.borderColor='#8A2846';" onmouseout="this.style.borderColor='#DCE2DF';"
-          style="padding: 12px 16px; border: 1.5px solid #DCE2DF; border-radius: 12px; background-color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer;">
-          Es mi parte de la aportación obligatoria que se deposita en mi cuenta Afore
-        </div>
-      </div>
-
-      <div class="mp-15-fb" role="status" aria-live="polite" style="display: none; margin-top: 12px; padding: 14px; border-radius: 12px; font-size: 14px; line-height: 21px; gap: 10px; align-items: flex-start;"></div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- ESCENA 2: Ubicar en qué Afore está tu cuenta              -->
-    <!-- ========================================================= -->
-    <div class="mp-15-card" data-answered="0" data-ok="0" style="background-color: #F7F8F6; border: 1px solid #DCE2DF; border-radius: 16px; padding: 20px; margin-bottom: 18px;">
-      <span style="display: inline-block; background-color: #8A2846; color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;">
-        Decisión 2 de 5 · Ubica tu cuenta
-      </span>
-      <p style="font-size: 17px; line-height: 25px; font-weight: 700; color: #202624; margin: 0 0 14px 0;">
-        Nunca elegiste una Afore antes de empezar a trabajar. ¿Cómo sabes dónde está tu cuenta sin pagar un peso?
-      </p>
-
-      <div style="display: flex; flex-direction: column; gap: 10px;">
-        <div role="button" tabindex="0"
-          onclick="var c=this.closest('.mp-15-card'); c.setAttribute('data-answered','1'); c.setAttribute('data-ok','1'); var fb=c.querySelector('.mp-15-fb'); fb.style.display='flex'; fb.style.backgroundColor='#E6FAF3'; fb.innerHTML='<span style=&quot;width:24px;height:24px;border-radius:50%;background:#14533C;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;&quot;>✓</span><div><strong style=&quot;color:#14533C;&quot;>Buena decisión:</strong> AforeWeb, AforeMóvil y SARTEL (55 1328 5000) son los canales oficiales y gratuitos para ubicar tu cuenta con tu CURP y NSS.</div>'; var ans=document.querySelectorAll('#mp-html05-15 [data-answered=&quot;1&quot;]').length; var oks=document.querySelectorAll('#mp-html05-15 [data-ok=&quot;1&quot;]').length; document.getElementById('mp-15-score').textContent=ans+' de 5 decisiones · '+oks+' aciertos'; document.getElementById('mp-15-bar').style.width=(ans*20)+'%'; if(ans===5){document.getElementById('mp-15-end').style.display='block'; document.getElementById('mp-15-final-txt').textContent='Completaste las 5 decisiones con '+oks+' de 5 aciertos.';}"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); this.click();}"
-          onmouseover="this.style.borderColor='#8A2846';" onmouseout="this.style.borderColor='#DCE2DF';"
-          style="padding: 12px 16px; border: 1.5px solid #DCE2DF; border-radius: 12px; background-color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer;">
-          Consulto en AforeWeb, AforeMóvil o llamo a SARTEL (55 1328 5000) con mi CURP y NSS
-        </div>
-
-        <div role="button" tabindex="0"
-          onclick="var c=this.closest('.mp-15-card'); c.setAttribute('data-answered','1'); c.setAttribute('data-ok','0'); var fb=c.querySelector('.mp-15-fb'); fb.style.display='flex'; fb.style.backgroundColor='#FEF6E0'; fb.innerHTML='<span style=&quot;width:24px;height:24px;border-radius:50%;background:#D99B26;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;&quot;>!</span><div><strong style=&quot;color:#6B4A00;&quot;>Vale la pena revisarlo:</strong> Aunque no la elijas, CONSAR asigna tu cuenta a una Afore y puedes ubicarla gratis en AforeWeb, AforeMóvil o SARTEL.</div>'; var ans=document.querySelectorAll('#mp-html05-15 [data-answered=&quot;1&quot;]').length; var oks=document.querySelectorAll('#mp-html05-15 [data-ok=&quot;1&quot;]').length; document.getElementById('mp-15-score').textContent=ans+' de 5 decisiones · '+oks+' aciertos'; document.getElementById('mp-15-bar').style.width=(ans*20)+'%'; if(ans===5){document.getElementById('mp-15-end').style.display='block'; document.getElementById('mp-15-final-txt').textContent='Completaste las 5 decisiones con '+oks+' de 5 aciertos.';}"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); this.click();}"
-          onmouseover="this.style.borderColor='#8A2846';" onmouseout="this.style.borderColor='#DCE2DF';"
-          style="padding: 12px 16px; border: 1.5px solid #DCE2DF; border-radius: 12px; background-color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer;">
-          No tengo cuenta hasta que contrate un gestor que la dé de alta
-        </div>
-      </div>
-
-      <div class="mp-15-fb" role="status" aria-live="polite" style="display: none; margin-top: 12px; padding: 14px; border-radius: 12px; font-size: 14px; line-height: 21px; gap: 10px; align-items: flex-start;"></div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- ESCENA 3: Mensaje sospechoso de retiro rápido             -->
-    <!-- ========================================================= -->
-    <div class="mp-15-card" data-answered="0" data-ok="0" style="background-color: #F7F8F6; border: 1px solid #DCE2DF; border-radius: 16px; padding: 20px; margin-bottom: 18px;">
-      <span style="display: inline-block; background-color: #8A2846; color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;">
-        Decisión 3 de 5 · Seguridad de tus datos
-      </span>
-      <p style="font-size: 17px; line-height: 25px; font-weight: 700; color: #202624; margin: 0 0 14px 0;">
-        Te llega un mensaje directo: «Te tramitamos tu retiro de Afore hoy mismo, manda foto de tu INE y cobra en 24 horas por solo 15 % de comisión». ¿Qué haces?
-      </p>
-
-      <div style="display: flex; flex-direction: column; gap: 10px;">
-        <div role="button" tabindex="0"
-          onclick="var c=this.closest('.mp-15-card'); c.setAttribute('data-answered','1'); c.setAttribute('data-ok','0'); var fb=c.querySelector('.mp-15-fb'); fb.style.display='flex'; fb.style.backgroundColor='#FEF6E0'; fb.innerHTML='<span style=&quot;width:24px;height:24px;border-radius:50%;background:#D99B26;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;&quot;>!</span><div><strong style=&quot;color:#6B4A00;&quot;>Vale la pena revisarlo:</strong> Es una alerta de fraude: ningún trámite del SAR cobra comisión ni se gestiona por mensajes pidiendo tu INE.</div>'; var ans=document.querySelectorAll('#mp-html05-15 [data-answered=&quot;1&quot;]').length; var oks=document.querySelectorAll('#mp-html05-15 [data-ok=&quot;1&quot;]').length; document.getElementById('mp-15-score').textContent=ans+' de 5 decisiones · '+oks+' aciertos'; document.getElementById('mp-15-bar').style.width=(ans*20)+'%'; if(ans===5){document.getElementById('mp-15-end').style.display='block'; document.getElementById('mp-15-final-txt').textContent='Completaste las 5 decisiones con '+oks+' de 5 aciertos.';}"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); this.click();}"
-          onmouseover="this.style.borderColor='#8A2846';" onmouseout="this.style.borderColor='#DCE2DF';"
-          style="padding: 12px 16px; border: 1.5px solid #DCE2DF; border-radius: 12px; background-color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer;">
-          Mando mi INE para aprovechar antes de que cambien las reglas
-        </div>
-
-        <div role="button" tabindex="0"
-          onclick="var c=this.closest('.mp-15-card'); c.setAttribute('data-answered','1'); c.setAttribute('data-ok','1'); var fb=c.querySelector('.mp-15-fb'); fb.style.display='flex'; fb.style.backgroundColor='#E6FAF3'; fb.innerHTML='<span style=&quot;width:24px;height:24px;border-radius:50%;background:#14533C;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;&quot;>✓</span><div><strong style=&quot;color:#14533C;&quot;>Buena decisión:</strong> Proteges tu identidad. Todos los trámites en tu Afore son gratuitos y solo se realizan en canales oficiales.</div>'; var ans=document.querySelectorAll('#mp-html05-15 [data-answered=&quot;1&quot;]').length; var oks=document.querySelectorAll('#mp-html05-15 [data-ok=&quot;1&quot;]').length; document.getElementById('mp-15-score').textContent=ans+' de 5 decisiones · '+oks+' aciertos'; document.getElementById('mp-15-bar').style.width=(ans*20)+'%'; if(ans===5){document.getElementById('mp-15-end').style.display='block'; document.getElementById('mp-15-final-txt').textContent='Completaste las 5 decisiones con '+oks+' de 5 aciertos.';}"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); this.click();}"
-          onmouseover="this.style.borderColor='#8A2846';" onmouseout="this.style.borderColor='#DCE2DF';"
-          style="padding: 12px 16px; border: 1.5px solid #DCE2DF; border-radius: 12px; background-color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer;">
-          No envío mis datos, bloqueo el contacto y reporto en mi Afore
-        </div>
-      </div>
-
-      <div class="mp-15-fb" role="status" aria-live="polite" style="display: none; margin-top: 12px; padding: 14px; border-radius: 12px; font-size: 14px; line-height: 21px; gap: 10px; align-items: flex-start;"></div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- ESCENA 4: Verificar alta y salario real                   -->
-    <!-- ========================================================= -->
-    <div class="mp-15-card" data-answered="0" data-ok="0" style="background-color: #F7F8F6; border: 1px solid #DCE2DF; border-radius: 16px; padding: 20px; margin-bottom: 18px;">
-      <span style="display: inline-block; background-color: #8A2846; color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;">
-        Decisión 4 de 5 · Verifica tu alta
-      </span>
-      <p style="font-size: 17px; line-height: 25px; font-weight: 700; color: #202624; margin: 0 0 14px 0;">
-        Llevas dos meses en tu empleo formal y quieres comprobar que tus semanas y tu salario estén bien registrados en el IMSS. ¿Dónde lo revisas?
-      </p>
-
-      <div style="display: flex; flex-direction: column; gap: 10px;">
-        <div role="button" tabindex="0"
-          onclick="var c=this.closest('.mp-15-card'); c.setAttribute('data-answered','1'); c.setAttribute('data-ok','1'); var fb=c.querySelector('.mp-15-fb'); fb.style.display='flex'; fb.style.backgroundColor='#E6FAF3'; fb.innerHTML='<span style=&quot;width:24px;height:24px;border-radius:50%;background:#14533C;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;&quot;>✓</span><div><strong style=&quot;color:#14533C;&quot;>Buena decisión:</strong> En el portal del IMSS con tu CURP y NSS descargas tu constancia de semanas cotizadas y verificas tu Salario Base de Cotización.</div>'; var ans=document.querySelectorAll('#mp-html05-15 [data-answered=&quot;1&quot;]').length; var oks=document.querySelectorAll('#mp-html05-15 [data-ok=&quot;1&quot;]').length; document.getElementById('mp-15-score').textContent=ans+' de 5 decisiones · '+oks+' aciertos'; document.getElementById('mp-15-bar').style.width=(ans*20)+'%'; if(ans===5){document.getElementById('mp-15-end').style.display='block'; document.getElementById('mp-15-final-txt').textContent='Completaste las 5 decisiones con '+oks+' de 5 aciertos.';}"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); this.click();}"
-          onmouseover="this.style.borderColor='#8A2846';" onmouseout="this.style.borderColor='#DCE2DF';"
-          style="padding: 12px 16px; border: 1.5px solid #DCE2DF; border-radius: 12px; background-color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer;">
-          En el portal del IMSS con mi CURP y mi Número de Seguridad Social (NSS)
-        </div>
-
-        <div role="button" tabindex="0"
-          onclick="var c=this.closest('.mp-15-card'); c.setAttribute('data-answered','1'); c.setAttribute('data-ok','0'); var fb=c.querySelector('.mp-15-fb'); fb.style.display='flex'; fb.style.backgroundColor='#FEF6E0'; fb.innerHTML='<span style=&quot;width:24px;height:24px;border-radius:50%;background:#D99B26;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;&quot;>!</span><div><strong style=&quot;color:#6B4A00;&quot;>Vale la pena revisarlo:</strong> No tienes que esperar años; en el portal del IMSS puedes consultar tus semanas y salario cotizado en cualquier momento con tu CURP y NSS.</div>'; var ans=document.querySelectorAll('#mp-html05-15 [data-answered=&quot;1&quot;]').length; var oks=document.querySelectorAll('#mp-html05-15 [data-ok=&quot;1&quot;]').length; document.getElementById('mp-15-score').textContent=ans+' de 5 decisiones · '+oks+' aciertos'; document.getElementById('mp-15-bar').style.width=(ans*20)+'%'; if(ans===5){document.getElementById('mp-15-end').style.display='block'; document.getElementById('mp-15-final-txt').textContent='Completaste las 5 decisiones con '+oks+' de 5 aciertos.';}"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); this.click();}"
-          onmouseover="this.style.borderColor='#8A2846';" onmouseout="this.style.borderColor='#DCE2DF';"
-          style="padding: 12px 16px; border: 1.5px solid #DCE2DF; border-radius: 12px; background-color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer;">
-          Solo se puede saber hasta cumplir los 60 años
-        </div>
-      </div>
-
-      <div class="mp-15-fb" role="status" aria-live="polite" style="display: none; margin-top: 12px; padding: 14px; border-radius: 12px; font-size: 14px; line-height: 21px; gap: 10px; align-items: flex-start;"></div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- ESCENA 5: Trabajo por honorarios o freelance              -->
-    <!-- ========================================================= -->
-    <div class="mp-15-card" data-answered="0" data-ok="0" style="background-color: #F7F8F6; border: 1px solid #DCE2DF; border-radius: 16px; padding: 20px; margin-bottom: 24px;">
-      <span style="display: inline-block; background-color: #8A2846; color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;">
-        Decisión 5 de 5 · Trabajo independiente
-      </span>
-      <p style="font-size: 17px; line-height: 25px; font-weight: 700; color: #202624; margin: 0 0 14px 0;">
-        Además de tu empleo o mientras trabajas por honorarios, decides empezar a ahorrar por tu cuenta desde hoy. ¿Qué ventaja clave ganas?
-      </p>
-
-      <div style="display: flex; flex-direction: column; gap: 10px;">
-        <div role="button" tabindex="0"
-          onclick="var c=this.closest('.mp-15-card'); c.setAttribute('data-answered','1'); c.setAttribute('data-ok','1'); var fb=c.querySelector('.mp-15-fb'); fb.style.display='flex'; fb.style.backgroundColor='#E6FAF3'; fb.innerHTML='<span style=&quot;width:24px;height:24px;border-radius:50%;background:#14533C;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;&quot;>✓</span><div><strong style=&quot;color:#14533C;&quot;>Buena decisión:</strong> El tiempo y el interés compuesto trabajan a tu favor: cada año de ventaja genera rendimientos sobre rendimientos en tu Siefore.</div>'; var ans=document.querySelectorAll('#mp-html05-15 [data-answered=&quot;1&quot;]').length; var oks=document.querySelectorAll('#mp-html05-15 [data-ok=&quot;1&quot;]').length; document.getElementById('mp-15-score').textContent=ans+' de 5 decisiones · '+oks+' aciertos'; document.getElementById('mp-15-bar').style.width=(ans*20)+'%'; if(ans===5){document.getElementById('mp-15-end').style.display='block'; document.getElementById('mp-15-final-txt').textContent='Completaste las 5 decisiones con '+oks+' de 5 aciertos.';}"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); this.click();}"
-          onmouseover="this.style.borderColor='#8A2846';" onmouseout="this.style.borderColor='#DCE2DF';"
-          style="padding: 12px 16px; border: 1.5px solid #DCE2DF; border-radius: 12px; background-color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer;">
-          Más años de interés compuesto para que los rendimientos crezcan sobre rendimientos
-        </div>
-
-        <div role="button" tabindex="0"
-          onclick="var c=this.closest('.mp-15-card'); c.setAttribute('data-answered','1'); c.setAttribute('data-ok','0'); var fb=c.querySelector('.mp-15-fb'); fb.style.display='flex'; fb.style.backgroundColor='#FEF6E0'; fb.innerHTML='<span style=&quot;width:24px;height:24px;border-radius:50%;background:#D99B26;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;&quot;>!</span><div><strong style=&quot;color:#6B4A00;&quot;>Vale la pena revisarlo:</strong> Puedes ahorrar a cualquier edad, pero empezar temprano te da décadas de interés compuesto que multiplican tu ahorro.</div>'; var ans=document.querySelectorAll('#mp-html05-15 [data-answered=&quot;1&quot;]').length; var oks=document.querySelectorAll('#mp-html05-15 [data-ok=&quot;1&quot;]').length; document.getElementById('mp-15-score').textContent=ans+' de 5 decisiones · '+oks+' aciertos'; document.getElementById('mp-15-bar').style.width=(ans*20)+'%'; if(ans===5){document.getElementById('mp-15-end').style.display='block'; document.getElementById('mp-15-final-txt').textContent='Completaste las 5 decisiones con '+oks+' de 5 aciertos.';}"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); this.click();}"
-          onmouseover="this.style.borderColor='#8A2846';" onmouseout="this.style.borderColor='#DCE2DF';"
-          style="padding: 12px 16px; border: 1.5px solid #DCE2DF; border-radius: 12px; background-color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer;">
-          Ninguna, porque si no ahorro miles de pesos desde el inicio no se generan rendimientos
-        </div>
-      </div>
-
-      <div class="mp-15-fb" role="status" aria-live="polite" style="display: none; margin-top: 12px; padding: 14px; border-radius: 12px; font-size: 14px; line-height: 21px; gap: 10px; align-items: flex-start;"></div>
-    </div>
-
-    <!-- Banner de cierre al completar las 5 decisiones -->
-    <div id="mp-15-end" role="status" aria-live="polite" style="display: none; background-color: #E6FAF3; border: 1.5px solid #50E3C2; border-radius: 16px; padding: 20px; margin-bottom: 24px;">
-      <div style="font-size: 18px; font-weight: 700; color: #14533C; margin-bottom: 4px;">
-        ✓ ¡Completaste Tu primer día en el SAR!
-      </div>
-      <p id="mp-15-final-txt" style="font-size: 15px; color: #202624; margin: 0;">
-        Completaste las 5 decisiones. Ya estás listo para presentar el Reto del Nivel 1 y ganar tu insignia Explorador del SAR.
-      </p>
-    </div>
-
-    <!-- Botón único de avance a 1.6 Reto (calificada) -->
+    <!-- Acción única de avance a Comprueba -->
     <div style="text-align: center;">
       <a
-        href="#next-section"
-        onclick="var nextBtn = document.querySelector('.sequence-nav-button.button-next, .sequence-bottom .button-next, button.next-button, a.next-button'); if(nextBtn){ nextBtn.click(); return false; }"
+        href="#next-tab"
+        onclick="var activeTab = document.querySelector('#sequence-list .active, .sequence-list-wrapper .active, .nav-item .active'); var nextLi = activeTab ? (activeTab.closest('li') ? activeTab.closest('li').nextElementSibling : activeTab.nextElementSibling) : null; var targetBtn = nextLi ? nextLi.querySelector('button, a') : document.querySelectorAll('.seq_other')[0]; if(targetBtn){ targetBtn.click(); } return false;"
         onmouseover="this.style.backgroundColor='#6E1E37';"
         onmouseout="this.style.backgroundColor='#8A2846';"
-        style="display: inline-flex; align-items: center; justify-content: center; background-color: #8A2846; color: #FFFFFF; text-decoration: none; font-size: 15px; line-height: 22px; font-weight: 700; padding: 12px 32px; border-radius: 10px; min-height: 48px; min-width: 240px; box-sizing: border-box; transition: background-color 0.15s ease;"
+        style="display: inline-flex; align-items: center; justify-content: center; background-color: #8A2846; color: #FFFFFF; text-decoration: none; font-size: 15px; line-height: 22px; font-weight: 700; padding: 12px 32px; border-radius: 10px; min-height: 48px; min-width: 220px; box-sizing: border-box; transition: background-color 0.15s ease;"
       >
-        Ir al Reto 1.6 →
+        Ir a Comprueba →
       </a>
     </div>
-
   </div>
 
-  <!-- Pie institucional -->
   <p style="margin: 16px 0 0 0; font-size: 12px; line-height: 18px; color: #4E5854; text-align: center;">
     Información clara. Decisiones que son tuyas. · CONSAR · Educación previsional
   </p>
 
-</section>
+  <script>
+    (function () {
+      var root = document.getElementById('mp-consar-sim-11c');
+      if (!root) return;
+
+      // Valores oficiales 2026: UMA diaria $117.31 (mensual $3,566.22), SM mensual $9,582.47
+      var UMA_MENSUAL_2026 = 3566.22;
+      var SM_MENSUAL_2026 = 9582.47;
+
+      // Factores URV calibrados a metodología CONSAR (at 65: 17.8 hombres, 19.1 mujeres)
+      var URV_H = { 60: 19.8, 61: 19.4, 62: 19.0, 63: 18.6, 64: 18.2, 65: 17.8, 66: 17.3, 67: 16.8 };
+      var URV_M = { 60: 21.1, 61: 20.7, 62: 20.3, 63: 19.9, 64: 19.5, 65: 19.1, 66: 18.6, 67: 18.1 };
+
+      var state = {
+        activeCalc: 'imss',
+        imssSex: 'M',
+        imssRate: 0.04,
+        isssteSex: 'M',
+        isssteRate: 0.04,
+        isssteSol: 0
+      };
+
+      function fmtMXN(val) {
+        return '$' + Math.round(val).toLocaleString('es-MX');
+      }
+
+      // Capitalización mensual CONSAR: r_neta = ((1 + r_real) * (1 - comision))^(1/12) - 1
+      function projectBalance(initialBal, monthlyContrib, years, realRate, annualFeePct) {
+        var months = Math.max(0, Math.round(years * 12));
+        var fee = annualFeePct / 100;
+        var netAnnual = (1 + realRate) * (1 - fee) - 1;
+        var rm = Math.pow(1 + netAnnual, 1 / 12) - 1;
+        if (months === 0) return initialBal;
+        var fvInit = initialBal * Math.pow(1 + rm, months);
+        var fvContrib = rm > 0 ? monthlyContrib * ((Math.pow(1 + rm, months) - 1) / rm) : monthlyContrib * months;
+        return fvInit + fvContrib;
+      }
+
+      // Cuota RCV IMSS 2026 (2.0% Retiro + 1.125% Obrero CEAV + Tabla Progresiva Patronal CEAV 2026)
+      function getImssRcvRate2026(sbcMonthly) {
+        var patronCeav = 0.07513;
+        if (sbcMonthly <= SM_MENSUAL_2026 * 1.005) {
+          patronCeav = 0.03150;
+        } else if (sbcMonthly <= 1.5 * UMA_MENSUAL_2026) {
+          patronCeav = 0.03676;
+        } else if (sbcMonthly <= 2.0 * UMA_MENSUAL_2026) {
+          patronCeav = 0.04851;
+        } else if (sbcMonthly <= 2.5 * UMA_MENSUAL_2026) {
+          patronCeav = 0.05556;
+        } else if (sbcMonthly <= 3.0 * UMA_MENSUAL_2026) {
+          patronCeav = 0.06026;
+        } else if (sbcMonthly <= 3.5 * UMA_MENSUAL_2026) {
+          patronCeav = 0.06361;
+        } else if (sbcMonthly <= 4.0 * UMA_MENSUAL_2026) {
+          patronCeav = 0.06613;
+        }
+        return 0.02 + 0.01125 + patronCeav;
+      }
+
+      function getGastoHormigaMonthly() {
+        var total = 0;
+        root.querySelectorAll('.gh-item').forEach(function (inp) {
+          var qty = Math.max(0, parseFloat(inp.value) || 0);
+          var price = parseFloat(inp.getAttribute('data-price')) || 0;
+          total += qty * price;
+        });
+        return total;
+      }
+
+      function updateAll() {
+        var extraMonthly = getGastoHormigaMonthly();
+
+        // --- 1. IMSS ---
+        var imssFee = parseFloat(root.querySelector('#imss-afore').value);
+        var imssSbc = parseFloat(root.querySelector('#imss-sbc').value);
+        var imssAge = parseInt(root.querySelector('#imss-age').value, 10);
+        var imssRet = parseInt(root.querySelector('#imss-ret-age').value, 10);
+        if (imssRet <= imssAge) { imssRet = Math.min(67, imssAge + 1); }
+        var imssSaldo0 = Math.max(0, parseFloat(root.querySelector('#imss-saldo').value) || 0);
+        var imssSem0 = parseInt(root.querySelector('#imss-sem').value, 10);
+
+        root.querySelector('#imss-com-pill').textContent = imssFee.toFixed(2) + ' %';
+        root.querySelector('#imss-sbc-pill').textContent = fmtMXN(imssSbc);
+        root.querySelector('#imss-age-pill').textContent = imssAge + ' años';
+        root.querySelector('#imss-ret-pill').textContent = imssRet + ' años';
+        root.querySelector('#imss-sem-pill').textContent = imssSem0 + ' sem.';
+
+        var yearsImss = Math.max(0, imssRet - imssAge);
+        var rcvRate = getImssRcvRate2026(imssSbc);
+        // Densidad de cotización 80% supuesta por CONSAR + ahorro voluntario hormiga
+        var monthlyImss = (imssSbc * rcvRate * 0.80) + extraMonthly;
+        var finalImss = projectBalance(imssSaldo0, monthlyImss, yearsImss, state.imssRate, imssFee);
+        var totalContribImss = imssSaldo0 + (monthlyImss * yearsImss * 12);
+        var rendImss = Math.max(0, finalImss - totalContribImss);
+
+        var urvImss = state.imssSex === 'M' ? URV_M[imssRet] : URV_H[imssRet];
+        var pensionImss = finalImss / (urvImss * 12);
+        var trImss = imssSbc > 0 ? (pensionImss / imssSbc) * 100 : 0;
+        var semFinales = Math.round(imssSem0 + (yearsImss * 52 * 0.80));
+
+        root.querySelector('#imss-out-saldo').textContent = fmtMXN(finalImss);
+        root.querySelector('#imss-out-cuota').textContent = 'Aportación RCV 2026: ' + (rcvRate * 100).toFixed(2) + ' % del SBC (densidad 80 %)';
+        root.querySelector('#imss-out-pension').textContent = fmtMXN(pensionImss);
+        root.querySelector('#imss-out-tr').textContent = trImss.toFixed(1) + ' %';
+        root.querySelector('#imss-out-semanas').textContent = 'Semanas estimadas al retiro: ' + semFinales.toLocaleString('es-MX');
+
+        var pctAp = finalImss > 0 ? Math.min(100, Math.max(5, (totalContribImss / finalImss) * 100)) : 50;
+        root.querySelector('#imss-bar-ap').style.width = pctAp.toFixed(1) + '%';
+        root.querySelector('#imss-bar-re').style.width = (100 - pctAp).toFixed(1) + '%';
+        root.querySelector('#imss-bar-txt').textContent =
+          'Aportaciones + saldo inicial: ' + fmtMXN(totalContribImss) + ' · Rendimientos netos: ' + fmtMXN(rendImss);
+
+        var imssMsg = root.querySelector('#imss-status-msg');
+        if (semFinales >= 875) {
+          imssMsg.textContent = 'Cumples el requisito de semanas (mínimo 875 en 2026, hasta 1,000 en 2031) para contratar una pensión o acceder a Pensión Garantizada si tu saldo no alcanza.';
+        } else {
+          imssMsg.textContent = 'Con ' + semFinales + ' semanas estimadas aún no reunirías las semanas requeridas (875 en 2026; 1,000 en 2031); podrías seguir cotizando o recibir tus recursos en una sola exhibición.';
+        }
+
+        // --- 2. ISSSTE ---
+        var isssteFee = parseFloat(root.querySelector('#issste-afore').value);
+        var isssteSbc = parseFloat(root.querySelector('#issste-sbc').value);
+        var isssteAge = parseInt(root.querySelector('#issste-age').value, 10);
+        var isssteRet = parseInt(root.querySelector('#issste-ret-age').value, 10);
+        var isssteAnios0 = parseInt(root.querySelector('#issste-anios').value, 10);
+        var isssteSaldo0 = Math.max(0, parseFloat(root.querySelector('#issste-saldo').value) || 0);
+
+        root.querySelector('#issste-com-pill').textContent = isssteFee.toFixed(2) + ' %';
+        root.querySelector('#issste-sbc-pill').textContent = fmtMXN(isssteSbc);
+        root.querySelector('#issste-age-pill').textContent = isssteAge + ' años';
+        root.querySelector('#issste-ret-pill').textContent = isssteRet + ' años';
+        root.querySelector('#issste-anios-pill').textContent = isssteAnios0 + (isssteAnios0 === 1 ? ' año' : ' años');
+
+        var yearsIssste = Math.max(0, isssteRet - isssteAge);
+        // 6.125% trabajador + 5.175% dependencia = 11.30% + Ahorro solidario (1% trabajador + 3.25% dependencia = 4.25x)
+        var solTotalRate = state.isssteSol * 4.25;
+        var totalIsssteRate = 0.113 + solTotalRate;
+        var monthlyIssste = (isssteSbc * totalIsssteRate * 0.80) + extraMonthly;
+        var finalIssste = projectBalance(isssteSaldo0, monthlyIssste, yearsIssste, state.isssteRate, isssteFee);
+
+        var urvIssste = state.isssteSex === 'M' ? URV_M[isssteRet] : URV_H[isssteRet];
+        var pensionIssste = finalIssste / (urvIssste * 12);
+        var trIssste = isssteSbc > 0 ? (pensionIssste / isssteSbc) * 100 : 0;
+        var aniosFinales = Math.round(isssteAnios0 + (yearsIssste * 0.80));
+
+        root.querySelector('#issste-out-saldo').textContent = fmtMXN(finalIssste);
+        root.querySelector('#issste-out-cuota').textContent = 'Aportación total: ' + (totalIsssteRate * 100).toFixed(2) + ' % del Sueldo Básico (densidad 80 %)';
+        root.querySelector('#issste-out-pension').textContent = fmtMXN(pensionIssste);
+        root.querySelector('#issste-out-tr').textContent = trIssste.toFixed(1) + ' %';
+        root.querySelector('#issste-out-anios').textContent = 'Años cotizados estimados al retiro: ' + aniosFinales;
+
+        var isssteMsg = root.querySelector('#issste-status-msg');
+        if (aniosFinales >= 25) {
+          isssteMsg.textContent = 'Cumples los 25 años cotizados que exige la Ley del ISSSTE para pensionarte por Retiro Programado o Pensión Garantizada.';
+        } else {
+          isssteMsg.textContent = 'Con ' + aniosFinales + ' años estimados no completarías los 25 años exigidos por la Ley del ISSSTE; podrías seguir cotizando o retirar tus recursos en una sola exhibición.';
+        }
+
+        // --- 3. INDEPENDIENTES (4 % real · 0.539 % comisión anual CONSAR) ---
+        var indAge = parseInt(root.querySelector('#ind-age').value, 10);
+        var indRet = parseInt(root.querySelector('#ind-ret-age').value, 10);
+        if (indRet <= indAge) { indRet = Math.min(67, indAge + 1); }
+        var indSave = parseFloat(root.querySelector('#ind-save').value);
+        var indSaldo0 = Math.max(0, parseFloat(root.querySelector('#ind-saldo').value) || 0);
+        var indLaterAge = indAge + 10;
+
+        root.querySelector('#ind-age-pill').textContent = indAge + ' años';
+        root.querySelector('#ind-ret-pill').textContent = indRet + ' años';
+        root.querySelector('#ind-save-pill').textContent = fmtMXN(indSave);
+        root.querySelector('#ind-lbl-now').textContent = indAge;
+        root.querySelector('#ind-lbl-later').textContent = indLaterAge;
+
+        var monthlyIndTotal = indSave + extraMonthly;
+        var yearsNow = Math.max(0, indRet - indAge);
+        var yearsLater = Math.max(0, indRet - indLaterAge);
+
+        var finalIndNow = projectBalance(indSaldo0, monthlyIndTotal, yearsNow, 0.04, 0.539);
+        var finalIndLater = projectBalance(indSaldo0, monthlyIndTotal, yearsLater, 0.04, 0.539);
+        var diffInd = Math.max(0, finalIndNow - finalIndLater);
+
+        var urvInd = URV_M[indRet] || 19.1;
+        var penIndNow = finalIndNow / (urvInd * 12);
+        var penIndLater = finalIndLater / (urvInd * 12);
+
+        root.querySelector('#ind-out-now').textContent = fmtMXN(finalIndNow);
+        root.querySelector('#ind-out-pen-now').textContent = 'Mensualidad 1er año (Retiro Programado): ' + fmtMXN(penIndNow);
+        root.querySelector('#ind-out-later').textContent = fmtMXN(finalIndLater);
+        root.querySelector('#ind-out-pen-later').textContent = 'Mensualidad 1er año (Retiro Programado): ' + fmtMXN(penIndLater);
+        root.querySelector('#ind-out-diff').textContent = '+' + fmtMXN(diffInd);
+
+        var pctIndLater = finalIndNow > 0 ? Math.min(100, Math.max(5, (finalIndLater / finalIndNow) * 100)) : 0;
+        root.querySelector('#ind-bar-later').style.width = pctIndLater.toFixed(1) + '%';
+
+        // Gasto hormiga KPI global
+        var activeYears = state.activeCalc === 'imss' ? yearsImss : (state.activeCalc === 'issste' ? yearsIssste : yearsNow);
+        var activeFee = state.activeCalc === 'imss' ? imssFee : (state.activeCalc === 'issste' ? isssteFee : 0.539);
+        var activeRate = state.activeCalc === 'imss' ? state.imssRate : (state.activeCalc === 'issste' ? state.isssteRate : 0.04);
+        var ghExtraFuture = projectBalance(0, extraMonthly, activeYears, activeRate, activeFee);
+
+        root.querySelector('#gh-monthly').textContent = fmtMXN(extraMonthly);
+        root.querySelector('#gh-future').textContent = '+' + fmtMXN(ghExtraFuture);
+      }
+
+      // Tabs switching
+      root.querySelectorAll('.mp-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          root.querySelectorAll('.mp-tab').forEach(function (t) {
+            t.classList.remove('is-active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          root.querySelectorAll('.mp-panel').forEach(function (p) {
+            p.classList.remove('is-active');
+          });
+          tab.classList.add('is-active');
+          tab.setAttribute('aria-selected', 'true');
+          state.activeCalc = tab.getAttribute('data-calc');
+          root.querySelector('#panel-' + state.activeCalc).classList.add('is-active');
+          updateAll();
+        });
+      });
+
+      // Pill choice buttons
+      root.querySelectorAll('[data-imss-sex]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          root.querySelectorAll('[data-imss-sex]').forEach(function (x) { x.classList.remove('is-on'); });
+          b.classList.add('is-on');
+          state.imssSex = b.getAttribute('data-imss-sex');
+          updateAll();
+        });
+      });
+      root.querySelectorAll('[data-imss-rate]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          root.querySelectorAll('[data-imss-rate]').forEach(function (x) { x.classList.remove('is-on'); });
+          b.classList.add('is-on');
+          state.imssRate = parseFloat(b.getAttribute('data-imss-rate'));
+          updateAll();
+        });
+      });
+      root.querySelectorAll('[data-issste-sex]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          root.querySelectorAll('[data-issste-sex]').forEach(function (x) { x.classList.remove('is-on'); });
+          b.classList.add('is-on');
+          state.isssteSex = b.getAttribute('data-issste-sex');
+          updateAll();
+        });
+      });
+      root.querySelectorAll('[data-issste-rate]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          root.querySelectorAll('[data-issste-rate]').forEach(function (x) { x.classList.remove('is-on'); });
+          b.classList.add('is-on');
+          state.isssteRate = parseFloat(b.getAttribute('data-issste-rate'));
+          updateAll();
+        });
+      });
+      root.querySelectorAll('[data-issste-sol]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          root.querySelectorAll('[data-issste-sol]').forEach(function (x) { x.classList.remove('is-on'); });
+          b.classList.add('is-on');
+          state.isssteSol = parseFloat(b.getAttribute('data-issste-sol'));
+          updateAll();
+        });
+      });
+
+      // Bind all inputs & selects
+      root.querySelectorAll('input, select').forEach(function (el) {
+        if (el.id === 'mp-goal-input') return;
+        el.addEventListener('input', updateAll);
+        el.addEventListener('change', updateAll);
+      });
+
+      // Meta para yo del futuro (localStorage)
+      var goalInput = root.querySelector('#mp-goal-input');
+      var goalBtn = root.querySelector('#mp-goal-save');
+      var goalFb = root.querySelector('#mp-goal-feedback');
+      try {
+        var saved = localStorage.getItem('mp_sar_meta_futuro');
+        if (saved) {
+          goalInput.value = saved;
+          goalFb.textContent = 'Meta guardada: «' + saved + '»';
+          goalFb.style.display = 'block';
+        }
+      } catch (e) {}
+
+      goalBtn.addEventListener('click', function () {
+        var txt = goalInput.value.trim();
+        if (!txt) return;
+        try { localStorage.setItem('mp_sar_meta_futuro', txt); } catch (e) {}
+        goalFb.textContent = '¡Listo! Guardamos tu meta: «' + txt + '»';
+        goalFb.style.display = 'block';
+      });
+
+      updateAll();
+    })();
+  </script>
+</div>
 
 </body>
 </html>
